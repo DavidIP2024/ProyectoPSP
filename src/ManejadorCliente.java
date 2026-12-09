@@ -11,4 +11,11 @@ public class ManejadorCliente implements Runnable {
     private double ans;
     private boolean tieneAns;
 
+
+    public ManejadorCliente(Socket socket, RegistroCompartido registro) {
+        this.socket = socket;
+        this.registro = registro;
+        this.ans = 0;
+        this.tieneAns = false;
+    }
 }
