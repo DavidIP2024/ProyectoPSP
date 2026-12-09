@@ -111,6 +111,22 @@ public class ManejadorCliente implements Runnable {
 
             ans = resultado;
             tieneAns = true;
+
+            String cliente = socket.getInetAddress().getHostAddress()
+                    + ":" + socket.getPort();
+
+            registro.agregarOperacion(
+                    tokens[0].toUpperCase() + " " + tokens[1] + " " + tokens[2]
+                            + " = " + formatearNumero(resultado),
+                    cliente
+            );
+
+            return "OK " + formatearNumero(resultado);
+
+        } catch (IllegalStateException e) {
+            return "ERR 409";
+        } catch (Exception e) {
+            return "ERR 400";
         }
     }
 }
