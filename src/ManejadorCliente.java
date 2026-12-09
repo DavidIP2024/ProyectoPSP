@@ -12,7 +12,6 @@ public class ManejadorCliente implements Runnable {
     private double ans;
     private boolean tieneAns;
 
-
     public ManejadorCliente(Socket socket, RegistroCompartido registro) {
         this.socket = socket;
         this.registro = registro;
@@ -39,7 +38,7 @@ public class ManejadorCliente implements Runnable {
 
                 salida.println(respuesta);
 
-                if (respuesta.equals("OK ADIOS")) {
+                if (respuesta.equals("Adios")) {
                     break;
                 }
             }
@@ -55,4 +54,63 @@ public class ManejadorCliente implements Runnable {
         }
     }
 
+    private String procesarComando(String mensaje) {
+
+        mensaje = mensaje.trim();
+
+        if (mensaje.isEmpty()) {
+            return "ERR 400";
+        }
+
+        if (mensaje.equalsIgnoreCase("Adios")) {
+            return "Adios";
+        }
+
+        if (mensaje.equalsIgnoreCase("Historial")) {
+            return registro.obtenerHistorialTexto();
+        }
+
+        String[] tokens = mensaje.split("\\s+");
+
+        try {
+
+            double[] numeros = validarTokens(tokens);
+
+            double resultado;
+
+            switch (tokens[0].toUpperCase()) {
+
+                case "Suma":
+                    resultado = numeros[0] + numeros[1];
+                    break;
+
+                case "Resta":
+                    resultado = numeros[0] - numeros[1];
+                    break;
+
+                case "Mult":
+                    resultado = numeros[0] * numeros[1];
+                    break;
+
+                case "Div":
+
+                    if (numeros[1] == 0) {
+                        return "ERR 422";
+                    }
+
+                    resultado = numeros[0] / numeros[1];
+                    break;
+
+                default:
+                    return "ERR 400";
+            }
+
+            if (!Double.isFinite(resultado)) {
+                return "ERR 400";
+            }
+
+            ans = resultado;
+            tieneAns = true;
+        }
+    }
 }
