@@ -6,5 +6,23 @@ public class Cliente {
 
     public static void main(String[] args) {
 
+        try (
+                Socket socket = new Socket("localhost", Servidor.PUERTO);
+
+                BufferedReader entrada = new BufferedReader(
+                        new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+
+                PrintWriter salida = new PrintWriter(
+                        socket.getOutputStream(), true, StandardCharsets.UTF_8);
+
+                BufferedReader teclado = new BufferedReader(
+                        new InputStreamReader(System.in, StandardCharsets.UTF_8))
+        ) {
+
+            System.out.println("Conectado a la calculadora.");
+
+        } catch (IOException e) {
+            System.out.println("No se pudo conectar con el servidor: " + e.getMessage());
+        }
     }
 }
