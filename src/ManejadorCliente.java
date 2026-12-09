@@ -129,4 +129,35 @@ public class ManejadorCliente implements Runnable {
             return "ERR 400";
         }
     }
+
+    private double[] validarTokens(String[] tokens) {
+
+        if (tokens.length != 3) {
+            throw new IllegalArgumentException();
+        }
+
+        double[] numeros = new double[2];
+
+        for (int i = 1; i < 3; i++) {
+
+            if (tokens[i].equalsIgnoreCase("ANS")) {
+
+                if (!tieneAns) {
+                    throw new IllegalStateException();
+                }
+
+                numeros[i - 1] = ans;
+
+            } else {
+
+                numeros[i - 1] = Double.parseDouble(tokens[i]);
+
+                if (!Double.isFinite(numeros[i - 1])) {
+                    throw new IllegalArgumentException();
+                }
+            }
+        }
+
+        return numeros;
+    }
 }
