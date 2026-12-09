@@ -1,3 +1,4 @@
+
 import java.io.*;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
@@ -20,6 +21,34 @@ public class Cliente {
         ) {
 
             System.out.println("Conectado a la calculadora.");
+
+            String comando;
+
+            while (true) {
+
+                System.out.print("> ");
+
+                comando = teclado.readLine();
+
+                if (comando == null) {
+                    break;
+                }
+
+                salida.println(comando);
+
+                String respuesta = entrada.readLine();
+
+                if (respuesta == null) {
+                    System.out.println("El servidor ha cerrado la conexión.");
+                    break;
+                }
+
+                System.out.println(respuesta);
+
+                if (respuesta.equals("Adios")) {
+                    break;
+                }
+            }
 
         } catch (IOException e) {
             System.out.println("No se pudo conectar con el servidor: " + e.getMessage());
