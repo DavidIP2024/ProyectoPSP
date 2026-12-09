@@ -45,7 +45,7 @@ public class Cliente {
 
                 System.out.println(respuesta);
 
-                if (respuesta.equals("Adios")) {
+                if (respuesta.equals("OK ADIOS")) {
                     break;
                 }
             }

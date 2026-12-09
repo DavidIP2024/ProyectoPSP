@@ -17,10 +17,10 @@ public class RegistroCompartido {
     public synchronized String obtenerHistorialTexto() {
 
         if (historial.isEmpty()) {
-            return "Historial vacío";
+            return "OK HISTORIAL VACIO";
         }
 
-        StringBuilder texto = new StringBuilder("Historial");
+        StringBuilder texto = new StringBuilder("OK HISTORIAL");
 
         for (String operacion : historial) {
             texto.append(" || ").append(operacion);

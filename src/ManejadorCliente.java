@@ -12,6 +12,7 @@ public class ManejadorCliente implements Runnable {
     private double ans;
     private boolean tieneAns;
 
+
     public ManejadorCliente(Socket socket, RegistroCompartido registro) {
         this.socket = socket;
         this.registro = registro;
@@ -38,7 +39,7 @@ public class ManejadorCliente implements Runnable {
 
                 salida.println(respuesta);
 
-                if (respuesta.equals("Adios")) {
+                if (respuesta.equals("OK ADIOS")) {
                     break;
                 }
             }
@@ -62,11 +63,11 @@ public class ManejadorCliente implements Runnable {
             return "ERR 400";
         }
 
-        if (mensaje.equalsIgnoreCase("Adios")) {
-            return "Adios";
+        if (mensaje.equalsIgnoreCase("ADIOS")) {
+            return "OK ADIOS";
         }
 
-        if (mensaje.equalsIgnoreCase("Historial")) {
+        if (mensaje.equalsIgnoreCase("HISTORIAL")) {
             return registro.obtenerHistorialTexto();
         }
 
@@ -80,19 +81,19 @@ public class ManejadorCliente implements Runnable {
 
             switch (tokens[0].toUpperCase()) {
 
-                case "Suma":
+                case "SUMA":
                     resultado = numeros[0] + numeros[1];
                     break;
 
-                case "Resta":
+                case "RESTA":
                     resultado = numeros[0] - numeros[1];
                     break;
 
-                case "Mult":
+                case "MULT":
                     resultado = numeros[0] * numeros[1];
                     break;
 
-                case "Div":
+                case "DIV":
 
                     if (numeros[1] == 0) {
                         return "ERR 422";
