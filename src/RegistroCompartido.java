@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,5 +12,20 @@ public class RegistroCompartido {
         if (historial.size() > 10) {
             historial.remove(0);
         }
+    }
+
+    public synchronized String obtenerHistorialTexto() {
+
+        if (historial.isEmpty()) {
+            return "Historial vacío";
+        }
+
+        StringBuilder texto = new StringBuilder("Historial");
+
+        for (String operacion : historial) {
+            texto.append(" || ").append(operacion);
+        }
+
+        return texto.toString();
     }
 }
