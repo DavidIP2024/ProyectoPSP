@@ -160,4 +160,15 @@ public class ManejadorCliente implements Runnable {
 
         return numeros;
     }
+
+    private String formatearNumero(double numero) {
+
+        if (numero == (long) numero) {
+            return String.valueOf((long) numero);
+        }
+
+        return String.format(Locale.US, "%.10f", numero)
+                .replaceAll("0+$", "")
+                .replaceAll("\\.$", "");
+    }
 }
